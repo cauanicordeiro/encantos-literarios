@@ -1,0 +1,518 @@
+/* Encantos Literários — clube de assinatura
+   Identidade caucode_: verde musgo + amarelo. Sistema UX/UI:
+   grade de 8px, escala 32/24/20/16/14, alvos de 44px, foco de 2px.
+   Animações suaves, sempre respeitando prefers-reduced-motion. */
+
+:root {
+  --fundo: #1e2619;
+  --superficie: #2a3521;
+  --borda: #3d4d2e;
+  --verde-suave: #a8c686;
+  --amarelo: #ffc93c;
+  --texto: #f6f1e3;
+  --texto-sobre-amarelo: #1e2619;
+  --raio-card: 16px;
+  --fonte: "Nunito", "Quicksand", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --fonte-mono: ui-monospace, "SF Mono", "Cascadia Code", Consolas, monospace;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--fundo);
+  color: var(--texto);
+  font-family: var(--fonte);
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--amarelo);
+  outline-offset: 2px;
+}
+
+.logo {
+  font-weight: 800;
+}
+
+.logo-destaque {
+  color: var(--verde-suave);
+}
+
+.logo-cursor {
+  color: var(--amarelo);
+}
+
+.gradiente {
+  background: linear-gradient(90deg, var(--amarelo), var(--verde-suave));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ---------- Botões (alvo mínimo de 48px) ---------- */
+.botao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 12px 24px;
+  border-radius: 999px;
+  font-weight: 800;
+  text-decoration: none;
+  transition: filter 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.botao-primario {
+  background: var(--amarelo);
+  color: var(--texto-sobre-amarelo);
+}
+
+.botao-primario:hover {
+  filter: brightness(1.07);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(255, 201, 60, 0.25);
+}
+
+.botao-secundario {
+  background: transparent;
+  color: var(--texto);
+  border: 1px solid var(--borda);
+}
+
+.botao-secundario:hover {
+  border-color: var(--verde-suave);
+  transform: translateY(-2px);
+}
+
+.botao:active {
+  transform: translateY(0);
+}
+
+/* ---------- Topo ---------- */
+.topo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 24px;
+  border-bottom: 1px solid var(--borda);
+  position: sticky;
+  top: 0;
+  background: rgba(30, 38, 25, 0.92);
+  backdrop-filter: blur(8px);
+  z-index: 10;
+}
+
+.topo .logo {
+  font-size: 20px;
+}
+
+.topo nav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.topo nav a:not(.botao) {
+  color: var(--texto);
+  text-decoration: none;
+  font-weight: 700;
+  padding: 12px 16px;
+  border-radius: 999px;
+  transition: background 0.2s ease;
+}
+
+.topo nav a:not(.botao):hover {
+  background: var(--superficie);
+}
+
+/* ---------- Hero (camada tech: grade + brilho) ---------- */
+.hero {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 40px;
+  align-items: center;
+  padding: 48px 24px;
+  background:
+    radial-gradient(ellipse 60% 50% at 80% 10%, rgba(255, 201, 60, 0.12), transparent),
+    linear-gradient(rgba(168, 198, 134, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(168, 198, 134, 0.05) 1px, transparent 1px),
+    var(--fundo);
+  background-size: auto, 32px 32px, 32px 32px, auto;
+}
+
+.selo {
+  display: inline-block;
+  color: var(--verde-suave);
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  border: 1px solid var(--borda);
+  border-radius: 999px;
+  padding: 8px 16px;
+  margin-bottom: 16px;
+}
+
+.hero h1 {
+  font-size: 32px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin-bottom: 16px;
+}
+
+.hero-texto > p:not(.selo) {
+  max-width: 32rem;
+  margin-bottom: 24px;
+}
+
+.chips-codigo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 24px;
+  list-style: none;
+}
+
+.chips-codigo li {
+  font-family: var(--fonte-mono);
+  font-size: 14px;
+  color: var(--verde-suave);
+  border: 1px solid var(--borda);
+  border-radius: 999px;
+  padding: 4px 12px;
+  background: rgba(42, 53, 33, 0.6);
+}
+
+.chips-codigo li.destaque {
+  background: linear-gradient(90deg, var(--amarelo), var(--verde-suave));
+  color: var(--texto-sobre-amarelo);
+  border-color: transparent;
+  font-weight: 700;
+}
+
+/* Livro flutuante com brilhos */
+.hero-livro {
+  position: relative;
+  max-width: 280px;
+  margin: 0 auto;
+}
+
+.hero-livro svg {
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 24px 32px rgba(0, 0, 0, 0.4));
+  animation: flutuar 5s ease-in-out infinite;
+}
+
+.brilho {
+  position: absolute;
+  color: var(--amarelo);
+  animation: piscar 2.6s ease-in-out infinite;
+}
+
+.brilho-1 { top: 8%; right: 2%; font-size: 24px; }
+.brilho-2 { bottom: 18%; left: -4%; font-size: 18px; animation-delay: 0.8s; color: var(--verde-suave); }
+.brilho-3 { top: 42%; right: -6%; font-size: 16px; animation-delay: 1.6s; }
+
+@keyframes flutuar {
+  0%, 100% { transform: translateY(0) rotate(-1deg); }
+  50% { transform: translateY(-14px) rotate(1deg); }
+}
+
+@keyframes piscar {
+  0%, 100% { opacity: 0.25; transform: scale(0.85); }
+  50% { opacity: 1; transform: scale(1.15); }
+}
+
+/* ---------- Seções ---------- */
+.kit,
+.planos {
+  max-width: 68rem;
+  margin: 0 auto;
+  padding: 48px 24px;
+}
+
+h2 {
+  font-size: 24px;
+  font-weight: 800;
+  margin-bottom: 16px;
+}
+
+h2::after {
+  content: "";
+  display: block;
+  width: 48px;
+  height: 4px;
+  background: var(--amarelo);
+  border-radius: 999px;
+  margin-top: 8px;
+}
+
+.kit-intro,
+.planos-intro {
+  color: var(--verde-suave);
+  margin-bottom: 32px;
+  max-width: 40rem;
+}
+
+/* ---------- Kit do mês: itens surgem em sequência ---------- */
+.kit-itens {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+.kit-item {
+  background: var(--superficie);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio-card);
+  padding: 24px;
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.kit-item:hover {
+  transform: translateY(-4px);
+  border-color: var(--verde-suave);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+}
+
+.kit-icone {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  font-size: 28px;
+  background: rgba(255, 201, 60, 0.12);
+  border: 1px solid var(--borda);
+  border-radius: 16px;
+  margin-bottom: 16px;
+}
+
+.kit-item h3 {
+  font-size: 20px;
+  font-weight: 800;
+  margin-bottom: 8px;
+}
+
+/* Estado inicial da animação de entrada (ativado via JS com IntersectionObserver) */
+.revelar {
+  opacity: 0;
+  transform: translateY(24px);
+}
+
+.revelar.visivel {
+  animation: surgir 0.6s ease forwards;
+  animation-delay: var(--atraso, 0s);
+}
+
+@keyframes surgir {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ---------- Planos ---------- */
+.grade-planos {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  align-items: stretch;
+}
+
+.plano {
+  background: var(--superficie);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio-card);
+  padding: 32px 24px;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.plano:hover {
+  transform: translateY(-4px);
+  border-color: var(--verde-suave);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+}
+
+.plano h3 {
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.preco {
+  font-size: 32px;
+  font-weight: 800;
+  margin: 16px 0;
+}
+
+.preco .moeda {
+  font-size: 20px;
+  vertical-align: super;
+}
+
+.preco .centavos {
+  font-size: 20px;
+}
+
+.preco .periodo {
+  font-size: 14px;
+  color: var(--verde-suave);
+  font-weight: 700;
+}
+
+.plano ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 24px;
+  flex: 1;
+}
+
+.plano li::before {
+  content: "✦ ";
+  color: var(--amarelo);
+  font-weight: 700;
+}
+
+.plano .botao {
+  width: 100%;
+}
+
+/* Plano recomendado: borda em gradiente + selo (destaque de IA da marca) */
+.plano-destaque {
+  position: relative;
+  border: 2px solid transparent;
+  background:
+    linear-gradient(var(--superficie), var(--superficie)) padding-box,
+    linear-gradient(135deg, var(--amarelo), var(--verde-suave)) border-box;
+}
+
+.selo-plano {
+  position: absolute;
+  top: -14px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: linear-gradient(90deg, var(--amarelo), var(--verde-suave));
+  color: var(--texto-sobre-amarelo);
+  font-size: 14px;
+  font-weight: 800;
+  border-radius: 999px;
+  padding: 4px 16px;
+  white-space: nowrap;
+}
+
+/* ---------- Rodapé ---------- */
+.rodape {
+  text-align: center;
+  padding: 40px 24px 48px;
+  border-top: 1px solid var(--borda);
+}
+
+.rodape .logo {
+  font-size: 20px;
+}
+
+.sociais {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin: 16px 0;
+}
+
+.sociais a {
+  color: var(--texto);
+  text-decoration: none;
+  font-weight: 700;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 16px;
+  border: 1px solid var(--borda);
+  border-radius: 999px;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.sociais a:hover {
+  border-color: var(--verde-suave);
+  background: var(--superficie);
+}
+
+.rodape-nota {
+  color: var(--verde-suave);
+  font-size: 14px;
+}
+
+/* ---------- Telas maiores ---------- */
+@media (min-width: 640px) {
+  .kit-itens {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 960px) {
+  .hero {
+    grid-template-columns: 1.1fr 0.9fr;
+    padding: 64px 48px;
+  }
+
+  .hero h1 {
+    font-size: 40px;
+  }
+
+  .kit-itens {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .grade-planos {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .plano-destaque {
+    transform: scale(1.03);
+  }
+
+  .plano-destaque:hover {
+    transform: scale(1.03) translateY(-4px);
+  }
+}
+
+/* ---------- Movimento reduzido: sem animações ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .revelar {
+    opacity: 1;
+    transform: none;
+  }
+
+  .botao:hover,
+  .kit-item:hover,
+  .plano:hover {
+    transform: none;
+  }
+}

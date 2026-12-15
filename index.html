@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Encantos Literários — Clube de assinatura</title>
+  <meta name="description" content="Todo mês, um livro surpresa e mimos literários na sua porta. Conheça o clube Encantos Literários." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topo">
+    <p class="logo">Encantos <span class="logo-destaque">Literários</span><span class="logo-cursor">_</span></p>
+    <nav aria-label="Navegação principal">
+      <a href="#kit">Kit do mês</a>
+      <a href="#planos">Planos</a>
+      <a href="#planos" class="botao botao-primario">Assinar agora</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero" aria-labelledby="titulo-hero">
+      <div class="hero-texto">
+        <p class="selo">✦ Clube de assinatura de livros</p>
+        <h1 id="titulo-hero">Uma história nova <span class="gradiente">todo mês</span>, na sua porta</h1>
+        <p>
+          Receba um livro surpresa escolhido a dedo, mimos literários e o convite para
+          um clube de leitura cheio de gente que ama histórias tanto quanto você.
+        </p>
+        <a href="#planos" class="botao botao-primario">Quero fazer parte</a>
+        <ul class="chips-codigo" aria-label="Destaques do clube">
+          <li class="destaque">frete grátis</li>
+          <li>curadoria mensal</li>
+          <li>cancele quando quiser</li>
+        </ul>
+      </div>
+
+      <div class="hero-livro" aria-hidden="true">
+        <!-- Livro desenhado em SVG, com flutuação suave -->
+        <svg viewBox="0 0 240 300" role="img" aria-label="Ilustração de um livro aberto com brilhos">
+          <defs>
+            <linearGradient id="capa" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#ffc93c" />
+              <stop offset="1" stop-color="#a8c686" />
+            </linearGradient>
+          </defs>
+          <rect x="30" y="20" width="180" height="260" rx="14" fill="url(#capa)" />
+          <rect x="48" y="20" width="10" height="260" fill="#1e2619" opacity="0.25" />
+          <rect x="76" y="56" width="110" height="14" rx="7" fill="#1e2619" opacity="0.75" />
+          <rect x="76" y="84" width="80" height="14" rx="7" fill="#1e2619" opacity="0.55" />
+          <text x="120" y="190" text-anchor="middle" font-size="52">💛</text>
+          <rect x="76" y="222" width="110" height="10" rx="5" fill="#1e2619" opacity="0.4" />
+          <rect x="76" y="242" width="64" height="10" rx="5" fill="#1e2619" opacity="0.3" />
+        </svg>
+        <span class="brilho brilho-1">✦</span>
+        <span class="brilho brilho-2">✦</span>
+        <span class="brilho brilho-3">✦</span>
+      </div>
+    </section>
+
+    <!-- Kit do mês -->
+    <section class="kit" id="kit" aria-labelledby="titulo-kit">
+      <h2 id="titulo-kit">O kit deste mês</h2>
+      <p class="kit-intro">Cada caixinha é montada para transformar sua leitura em um ritual. Role a página e veja o que vem dentro:</p>
+
+      <div class="kit-itens">
+        <article class="kit-item revelar">
+          <span class="kit-icone" aria-hidden="true">📖</span>
+          <h3>Livro do mês</h3>
+          <p>Uma edição especial escolhida pela nossa curadoria, com capa exclusiva do clube.</p>
+        </article>
+
+        <article class="kit-item revelar">
+          <span class="kit-icone" aria-hidden="true">🔖</span>
+          <h3>Marcador colecionável</h3>
+          <p>Um marcador temático para acompanhar cada capítulo da sua leitura.</p>
+        </article>
+
+        <article class="kit-item revelar">
+          <span class="kit-icone" aria-hidden="true">☕</span>
+          <h3>Chá ou café artesanal</h3>
+          <p>Uma bebida selecionada para combinar com o clima da história do mês.</p>
+        </article>
+
+        <article class="kit-item revelar">
+          <span class="kit-icone" aria-hidden="true">💌</span>
+          <h3>Carta da curadoria</h3>
+          <p>Um texto escrito à mão contando por que escolhemos esse livro para você.</p>
+        </article>
+
+        <article class="kit-item revelar">
+          <span class="kit-icone" aria-hidden="true">🎧</span>
+          <h3>Playlist da leitura</h3>
+          <p>Trilha sonora criada para embalar os capítulos mais marcantes.</p>
+        </article>
+
+        <article class="kit-item revelar">
+          <span class="kit-icone" aria-hidden="true">🗨️</span>
+          <h3>Clube de leitura</h3>
+          <p>Encontro online mensal para conversar sobre o livro com outros leitores.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Planos -->
+    <section class="planos" id="planos" aria-labelledby="titulo-planos">
+      <h2 id="titulo-planos">Escolha seu plano</h2>
+      <p class="planos-intro">Sem fidelidade forçada: pause ou cancele quando quiser.</p>
+
+      <div class="grade-planos">
+        <article class="plano revelar">
+          <h3>Mensal</h3>
+          <p class="preco"><span class="moeda">R$</span> 59<span class="centavos">,90</span><span class="periodo">/mês</span></p>
+          <ul>
+            <li>Livro do mês + marcador</li>
+            <li>Carta da curadoria</li>
+            <li>Clube de leitura online</li>
+          </ul>
+          <a href="#" class="botao botao-secundario">Assinar mensal</a>
+        </article>
+
+        <article class="plano plano-destaque revelar">
+          <p class="selo-plano">Recomendado ✦</p>
+          <h3>Semestral</h3>
+          <p class="preco"><span class="moeda">R$</span> 49<span class="centavos">,90</span><span class="periodo">/mês</span></p>
+          <ul>
+            <li>Tudo do plano mensal</li>
+            <li>Chá ou café artesanal</li>
+            <li>Playlist da leitura</li>
+            <li>Frete grátis</li>
+          </ul>
+          <a href="#" class="botao botao-primario">Assinar semestral</a>
+        </article>
+
+        <article class="plano revelar">
+          <h3>Anual</h3>
+          <p class="preco"><span class="moeda">R$</span> 39<span class="centavos">,90</span><span class="periodo">/mês</span></p>
+          <ul>
+            <li>Tudo do plano semestral</li>
+            <li>Edição de aniversário do clube</li>
+            <li>Brinde surpresa no seu mês</li>
+            <li>Frete grátis prioritário</li>
+          </ul>
+          <a href="#" class="botao botao-secundario">Assinar anual</a>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <p class="logo">Encantos <span class="logo-destaque">Literários</span><span class="logo-cursor">_</span></p>
+    <nav class="sociais" aria-label="Redes sociais">
+      <a href="#" aria-label="Instagram do Encantos Literários">Instagram</a>
+      <a href="#" aria-label="TikTok do Encantos Literários">TikTok</a>
+      <a href="#" aria-label="YouTube do Encantos Literários">YouTube</a>
+    </nav>
+    <p class="rodape-nota">Feito com 💛 por <span class="logo">caucode<span class="logo-cursor">_</span></span> · Projeto de estudo com animações CSS</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
