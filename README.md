@@ -1,3 +1,5 @@
+▶ Ver funcionando: https://cauanicordeiro.github.io/encantos-literarios/
+
 # Encantos Literários — Clube de assinatura 📚
 
 Landing page de um clube de assinatura de livros, projeto prático do curso FullStack da Rocketseat (desafio de animações).
